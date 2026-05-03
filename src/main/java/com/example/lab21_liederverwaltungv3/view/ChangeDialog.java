@@ -66,6 +66,16 @@ public class ChangeDialog extends Dialog<Lied> {
             }
             return null;
         });
+
+        tfPfad.setOnMouseClicked(e->{
+            FileChooser fc=new FileChooser();
+            fc.setInitialDirectory(new File("./"));
+            File ret=fc.showSaveDialog(null);
+            if(ret==null){
+                return;
+            }
+            tfPfad.setText(ret.getPath());
+        });
     }
 
     public Node generateUI(){

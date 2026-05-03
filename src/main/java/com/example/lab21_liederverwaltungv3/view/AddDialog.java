@@ -37,7 +37,6 @@ public class AddDialog extends Dialog<Lied> {
 
         Button okButton = (Button) getDialogPane().lookupButton(buttonTypeOk);
         okButton.addEventFilter(ActionEvent.ACTION, e -> {
-            System.out.println("Trigger");
             if(!valid()){
                 e.consume();
             }
@@ -48,6 +47,16 @@ public class AddDialog extends Dialog<Lied> {
                 return lied;
             }
             return null;
+        });
+
+        tfPfad.setOnMouseClicked(e->{
+            FileChooser fc=new FileChooser();
+            fc.setInitialDirectory(new File("./"));
+            File ret=fc.showSaveDialog(null);
+            if(ret==null){
+                return;
+            }
+            tfPfad.setText(ret.getPath());
         });
     }
 
