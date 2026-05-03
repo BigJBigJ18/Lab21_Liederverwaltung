@@ -18,13 +18,16 @@ import java.io.ObjectInputStream;
 
 public class AddDialog extends Dialog<Lied> {
     private Lied lied;
+    private LVPane pane;
     private TextField tfTitel=new TextField();
     private TextField tfInterpret=new TextField();
     private TextField tfAlbum=new TextField();
     private TextField tfPfad=new TextField();
     private DatePicker dpErscheinung=new DatePicker();
 
-    public AddDialog(){
+    public AddDialog(LVPane pane){
+        this.pane=pane;
+
         setTitle("Lied hinzufügen");
         getDialogPane().setContent(generateUI());
 
@@ -73,11 +76,14 @@ public class AddDialog extends Dialog<Lied> {
             FileChooser fc=new FileChooser();
             fc.setInitialDirectory(new File("./"));
             File ret=fc.showOpenDialog(null);
+            if(ret==null){
+                return;
+            }
             try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(ret))){
                 Object o=ois.readObject();
                 if(o instanceof Lied){
                     Lied l=(Lied)o;
-                    ChangeDialog cd=new ChangeDialog(l);
+                    pane.changeDialog(l);
                     close();
                 }else {
                     return;

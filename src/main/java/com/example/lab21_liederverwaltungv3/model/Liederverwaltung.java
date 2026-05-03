@@ -12,8 +12,8 @@ public class Liederverwaltung {
 
     public Liederverwaltung(){
         lieder.add(new Lied("Lied1", "Interpret1", "./Lieder/testLied1", LocalDate.of(2020, 1, 1)));
-        lieder.add(new Lied("Lied2", "Interpret2"));
-        lieder.add(new Lied("Lied3", "Interpret3"));
+        lieder.add(new Lied("Lied2", "Interpret2", "./Lieder/testLied2", LocalDate.of(2020, 1, 2)));
+        lieder.add(new Lied("Lied3", "Interpret3", "./Lieder/testLied3", LocalDate.of(2020, 1, 3)));
     }
 
     public ObservableList<Lied> getlieder() {

@@ -21,4 +21,8 @@ public class LVController {
     public void addLied(Lied lied){
         lv.addLied(lied);
     }
+
+    public void delLied(Lied l){
+        lv.removeLied(l);
+    }
 }

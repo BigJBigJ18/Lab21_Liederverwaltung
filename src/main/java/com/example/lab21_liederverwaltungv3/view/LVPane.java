@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.Optional;
 
 
@@ -34,6 +35,7 @@ public class LVPane extends BorderPane {
         Menu mLied = new Menu("Lied");
         Menu mEinstellungen = new Menu("Einstellungen");
         MenuItem miVerwaltung=new MenuItem("Verwaltung");
+        MenuItem miWiedergabeliste=new MenuItem("Wiedergabeliste");
         MenuItem miLied=new MenuItem("Lied");
         MenuItem miEinstellungen=new MenuItem("Einstellungen");
 
@@ -41,7 +43,11 @@ public class LVPane extends BorderPane {
             setCenter(generateVerwaltungCenter());
         });
 
-        mVerwaltung.getItems().add(miVerwaltung);
+        miWiedergabeliste.setOnAction(e->{
+
+        });
+
+        mVerwaltung.getItems().addAll(miVerwaltung, miWiedergabeliste);
         mLied.getItems().add(miLied);
         mEinstellungen.getItems().add(miEinstellungen);
 
@@ -61,7 +67,7 @@ public class LVPane extends BorderPane {
 
 
         addBt.setOnAction(e->{
-            Dialog<Lied> ad=new AddDialog();
+            Dialog<Lied> ad=new AddDialog(this);
             Optional<Lied> lied=ad.showAndWait();
             if(lied!=null && lied.isPresent()){
                 controller.addLied(lied.get());
@@ -70,5 +76,18 @@ public class LVPane extends BorderPane {
 
         sp.getItems().addAll(lv,addBt);
         return sp;
+    }
+
+    public void changeDialog(Lied l){
+        ChangeDialog cd=new ChangeDialog(l, this);
+        Optional<Lied> l2 = cd.showAndWait();
+        if(l2.isPresent()){
+            controller.delLied(l);
+            controller.addLied(l2.get());
+        }
+    }
+
+    public void delLied(Lied l){
+        controller.delLied(l);
     }
 }

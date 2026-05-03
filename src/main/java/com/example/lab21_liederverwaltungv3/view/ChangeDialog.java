@@ -18,13 +18,18 @@ import java.io.ObjectInputStream;
 
 public class ChangeDialog extends Dialog<Lied> {
     private Lied lied;
+    private Lied oldLied;
+    private LVPane pane;
     private TextField tfTitel=new TextField();
     private TextField tfInterpret=new TextField();
     private TextField tfAlbum=new TextField();
     private TextField tfPfad=new TextField();
     private DatePicker dpErscheinung=new DatePicker();
 
-    public ChangeDialog(Lied l){
+    public ChangeDialog(Lied l, LVPane pane){
+        this.pane=pane;
+        this.oldLied=l;
+        this.lied=l;
         tfTitel.setText(l.getTitel());
         tfInterpret.setText(l.getIntrepret());
         tfAlbum.setText(l.getAlbum());
@@ -36,19 +41,27 @@ public class ChangeDialog extends Dialog<Lied> {
         getDialogPane().setContent(generateUI());
 
         ButtonType buttonTypeCancel = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        ButtonType buttonTypeOk = new ButtonType("OK", ButtonBar.ButtonData.APPLY);
-        getDialogPane().getButtonTypes().addAll(buttonTypeOk, buttonTypeCancel);
+        ButtonType buttonTypeDel = new ButtonType("Löschen", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType buttonTypeChange = new ButtonType("Ändern", ButtonBar.ButtonData.APPLY);
+        getDialogPane().getButtonTypes().add(buttonTypeChange);
+        getDialogPane().getButtonTypes().add(buttonTypeDel);
+        getDialogPane().getButtonTypes().add(buttonTypeCancel);
 
-        Button okButton = (Button) getDialogPane().lookupButton(buttonTypeOk);
-        okButton.addEventFilter(ActionEvent.ACTION, e -> {
-            System.out.println("Trigger");
+        Button changeBt = (Button) getDialogPane().lookupButton(buttonTypeChange);
+        changeBt.addEventFilter(ActionEvent.ACTION, e -> {
             if(!valid()){
                 e.consume();
             }
         });
 
+        Button delBt = (Button) getDialogPane().lookupButton(buttonTypeDel);
+        delBt.addEventFilter(ActionEvent.ACTION, e -> {
+            System.out.println("Trigger Del Button");
+            pane.delLied(oldLied);
+        });
+
         setResultConverter(buttonType ->{
-            if(buttonType==buttonTypeOk){
+            if(buttonType==buttonTypeChange){
                 return lied;
             }
             return null;
@@ -57,9 +70,7 @@ public class ChangeDialog extends Dialog<Lied> {
 
     public Node generateUI(){
         SplitPane sp=new SplitPane();
-        Text titel=new Text("Geben Sie hier die Daten ein um ein neues Lied aufzunehmen");
-        VBox vb=new VBox();
-        Button chooseBt = new Button("Wähle Lied");
+        Text titel=new Text("Geben Sie hier die Daten um das Lied zu ändern oder löschen Sie es");
         GridPane dataPane = new GridPane();
 
         dataPane.setBorder(new Border(new BorderStroke(Paint.valueOf("FFFFFF"), BorderStrokeStyle.SOLID, new CornerRadii(5), new BorderWidths(1))));
@@ -76,30 +87,8 @@ public class ChangeDialog extends Dialog<Lied> {
         dataPane.add(new Label("Erscheinungsdatum:"),0,4);
         dataPane.add(dpErscheinung,1,4);
 
-        chooseBt.setOnAction(e->{
-            FileChooser fc=new FileChooser();
-            fc.setInitialDirectory(new File("./"));
-            File ret=fc.showOpenDialog(null);
-            try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(ret))){
-                Object o=ois.readObject();
-                if(o instanceof Lied){
-                    Lied l=(Lied)o;
-
-                    close();
-                }else {
-                    return;
-                }
-            }catch (Exception ex){
-                ex.printStackTrace();
-            }
-
-
-        });
-
-        vb.getChildren().addAll(chooseBt,dataPane);
-
         sp.setOrientation(Orientation.VERTICAL);
-        sp.getItems().addAll(titel,vb);
+        sp.getItems().addAll(titel,dataPane);
         return sp;
     }
 

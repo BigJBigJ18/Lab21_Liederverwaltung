@@ -2,6 +2,7 @@ package com.example.lab21_liederverwaltungv3.model;
 
 import java.io.*;
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.Random;
 
 public class Lied implements Serializable {
@@ -11,26 +12,11 @@ public class Lied implements Serializable {
     private LocalDate erscheinungsjahr;
     private String album;
 
-    public Lied(){
-        setTitel("unknown");
-        setIntrepret("unknown");
-        setFile("unknown");
-        this.erscheinungsjahr=null;
-        saveLied();
-    }
-
     public Lied(String titel, String interpret, String file, LocalDate erscheinungsjahr) {
         setTitel(titel);
         setIntrepret(interpret);
         setFile(file);
         setErscheinungsjahr(erscheinungsjahr);
-        saveLied();
-    }
-
-    public Lied(String intrepret, String titel) {
-        setTitel(titel);
-        setIntrepret(intrepret);
-        setFile("unknown");
         saveLied();
     }
 
@@ -117,6 +103,7 @@ public class Lied implements Serializable {
     public void delLied(){
         try{
             File f=new File(getFile());
+            System.out.println(getFile());
             if(f.exists()){
                 f.delete();
             }
@@ -127,5 +114,17 @@ public class Lied implements Serializable {
 
     public void ausgeben(){
         System.out.println(toString());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Lied lied = (Lied) o;
+        return Objects.equals(titel, lied.titel) && Objects.equals(intrepret, lied.intrepret) && Objects.equals(file, lied.file) && Objects.equals(erscheinungsjahr, lied.erscheinungsjahr) && Objects.equals(album, lied.album);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(titel, intrepret, file, erscheinungsjahr, album);
     }
 }
