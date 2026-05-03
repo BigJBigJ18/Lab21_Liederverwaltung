@@ -12,7 +12,7 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         Scene scene = new Scene(new LVPane(stage), 320, 240);
-        stage.setTitle("Medienverwaltung");
+        stage.setTitle("Liederverwaltung");
         stage.setScene(scene);
         stage.show();
     }
